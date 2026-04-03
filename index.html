@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Park's Command Center</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0a0a0a;
+      --bg2:       #111111;
+      --bg3:       #1a1a1a;
+      --border:    #252525;
+      --gold:      #c8a84e;
+      --gold-dim:  #8a7035;
+      --text:      #e8e8e8;
+      --text-dim:  #777;
+      --green:     #4caf72;
+      --orange:    #e08a2f;
+      --blue:      #4a9fd4;
+      --gray:      #555;
+      --dim:       #3a3a3a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      text-align: center;
+      padding: 48px 20px 32px;
+      border-bottom: 1px solid var(--border);
+    }
+    .anchoring {
+      font-size: clamp(1.1rem, 3vw, 1.6rem);
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      font-style: italic;
+    }
+    .header-title {
+      font-size: clamp(1.5rem, 5vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .header-sub {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .header-sub span { color: var(--gold-dim); }
+
+    /* ── RECOVERY BANNER ── */
+    .recovery-banner {
+      background: linear-gradient(90deg, #1a1306 0%, #12100a 100%);
+      border-top: 1px solid var(--gold-dim);
+      border-bottom: 1px solid var(--gold-dim);
+      padding: 10px 20px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--gold-dim);
+      letter-spacing: 0.06em;
+    }
+    .recovery-banner strong { color: var(--gold); }
+
+    /* ── MAIN LAYOUT ── */
+    .main { max-width: 1200px; margin: 0 auto; padding: 0 16px 64px; }
+
+    /* ── SECTION ── */
+    .section { margin-top: 36px; }
+    .section-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+    }
+    .card + .card { margin-top: 14px; }
+
+    /* ── TODAY'S CALENDAR ── */
+    .calendar-grid {
+      display: grid;
+      gap: 8px;
+    }
+    .cal-entry {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 12px 14px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    .cal-time {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+      white-space: nowrap;
+      min-width: 60px;
+      padding-top: 1px;
+    }
+    .cal-event { font-size: 0.9rem; color: var(--text); }
+
+    /* ── TWO-COLUMN GRID ── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 720px) { .two-col { grid-template-columns: 1fr; } }
+    .col { display: flex; flex-direction: column; gap: 14px; }
+
+    /* ── PROJECT LIST ── */
+    .project-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    .project-list { display: flex; flex-direction: column; gap: 7px; }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 6px;
+    }
+    .dot-live    { background: var(--green); box-shadow: 0 0 6px var(--green); }
+    .dot-active  { background: var(--green); box-shadow: 0 0 6px var(--green); }
+    .dot-in-progress { background: var(--gold); box-shadow: 0 0 6px var(--gold); }
+    .dot-waiting { background: var(--orange); }
+    .dot-planned { background: var(--gray); }
+    .dot-on-hold { background: var(--dim); border: 1px solid #444; width: 7px; height: 7px; }
+    .dot-ongoing { background: var(--blue); }
+    .project-info { flex: 1; min-width: 0; }
+    .project-name { font-size: 0.88rem; font-weight: 600; color: var(--text); }
+    .project-note { font-size: 0.77rem; color: var(--text-dim); margin-top: 2px; }
+    .status-badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 3px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      align-self: flex-start;
+      margin-top: 2px;
+    }
+    .badge-live, .badge-active { background: #1a3a28; color: var(--green); }
+    .badge-in-progress { background: #2a1f0a; color: var(--gold); }
+    .badge-waiting { background: #2a1600; color: var(--orange); }
+    .badge-planned { background: #1c1c1c; color: var(--gray); }
+    .badge-on-hold { background: #161616; color: #444; }
+    .badge-ongoing { background: #0a1a2a; color: var(--blue); }
+
+    /* ── WEBSITE AUDIT ── */
+    .audit-progress-wrap { margin-bottom: 14px; }
+    .audit-progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.77rem;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+    }
+    .audit-progress-label span { color: var(--gold); font-weight: 700; }
+    .progress-bar {
+      height: 6px;
+      background: var(--bg3);
+      border-radius: 3px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold-dim), var(--gold));
+      border-radius: 3px;
+      transition: width 0.4s ease;
+    }
+    .audit-open-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+    }
+    .audit-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+    .audit-item:last-child { border-bottom: none; }
+    .audit-item-open::before { content: "○"; color: var(--orange); font-size: 0.7rem; margin-top: 3px; }
+    .audit-item-done::before { content: "✓"; color: var(--green); font-size: 0.7rem; margin-top: 3px; }
+    .collapsible-btn {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 0.73rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .collapsible-btn:hover { border-color: var(--gold-dim); color: var(--gold); }
+    .collapsible-btn .chevron { transition: transform 0.25s; }
+    .collapsible-btn.open .chevron { transform: rotate(180deg); }
+    .collapsible-content { overflow: hidden; transition: max-height 0.3s ease; }
+
+    /* ── PERSONAL ITEMS ── */
+    .personal-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    .personal-list { display: flex; flex-direction: column; gap: 7px; }
+    .personal-icon { font-size: 1rem; flex-shrink: 0; }
+    .personal-name { font-size: 0.88rem; font-weight: 600; }
+    .personal-note { font-size: 0.77rem; color: var(--text-dim); margin-top: 2px; }
+    .tag-todo     { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray); background: #1c1c1c; padding: 2px 6px; border-radius: 3px; }
+    .tag-upcoming { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); background: #1f1800; padding: 2px 6px; border-radius: 3px; }
+
+    /* ── METRICS ── */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .metric-box {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+    .metric-value {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    .metric-label {
+      font-size: 0.69rem;
+      color: var(--text-dim);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 5px;
+    }
+    .metric-sub {
+      font-size: 0.72rem;
+      color: var(--gold-dim);
+      margin-top: 2px;
+    }
+
+    /* ── UPCOMING DATES ── */
+    .timeline { display: flex; flex-direction: column; gap: 0; }
+    .timeline-item {
+      display: flex;
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+    .timeline-item:last-child { border-bottom: none; }
+    .tl-date {
+      min-width: 80px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      padding-top: 1px;
+    }
+    .tl-day {
+      font-size: 0.68rem;
+      font-weight: 400;
+      color: var(--text-dim);
+      display: block;
+      margin-top: 1px;
+    }
+    .tl-event { font-size: 0.9rem; color: var(--text); }
+    .tl-soon {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--orange);
+      background: #1a0c00;
+      padding: 2px 6px;
+      border-radius: 3px;
+      margin-left: 8px;
+    }
+
+    /* ── RECENT WINS ── */
+    .wins-list { display: flex; flex-direction: column; gap: 0; }
+    .win-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .win-item:last-child { border-bottom: none; }
+    .win-date {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      white-space: nowrap;
+      min-width: 72px;
+      padding-top: 1px;
+    }
+    .win-text {
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .win-item::before { content: "★"; color: var(--gold); font-size: 0.75rem; padding-top: 2px; }
+
+    /* ── QUICK LINKS ── */
+    .links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .quick-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.83rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .quick-link:hover { border-color: var(--gold); color: var(--gold); background: #111009; }
+    .quick-link .link-icon { font-size: 1rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 24px 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 3px; }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="anchoring" id="anchoring"></div>
+  <div class="header-title">Park's Command Center</div>
+  <div class="header-sub">Last updated <span id="lastUpdated"></span></div>
+</header>
+
+<!-- RECOVERY BANNER -->
+<div class="recovery-banner" id="recoveryBanner"></div>
+
+<main class="main">
+
+  <!-- TODAY'S CALENDAR -->
+  <section class="section">
+    <div class="section-title">Today — <span id="todayDate"></span></div>
+    <div class="card">
+      <div class="calendar-grid" id="calendarGrid"></div>
+    </div>
+  </section>
+
+  <!-- TWO COLUMN -->
+  <section class="section">
+    <div class="two-col">
+
+      <!-- LEFT: BUSINESS + AUDIT -->
+      <div class="col">
+        <div>
+          <div class="section-title">Business Projects</div>
+          <div class="project-list" id="businessProjects"></div>
+        </div>
+        <div>
+          <div class="section-title">Website Audit</div>
+          <div class="card">
+            <div class="audit-progress-wrap">
+              <div class="audit-progress-label">
+                <span>Progress</span>
+                <span id="auditProgressLabel"></span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" id="auditProgressFill"></div>
+              </div>
+            </div>
+            <div class="audit-open-title">Open Items</div>
+            <div id="auditOpen"></div>
+            <button class="collapsible-btn" id="doneToggle" onclick="toggleDone()">
+              <span id="doneToggleLabel">Show Completed</span>
+              <span class="chevron">▾</span>
+            </button>
+            <div class="collapsible-content" id="auditDoneWrap" style="max-height:0">
+              <div style="padding-top:12px">
+                <div class="audit-open-title" style="margin-bottom:8px">Completed</div>
+                <div id="auditDone"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: PERSONAL + METRICS -->
+      <div class="col">
+        <div>
+          <div class="section-title">Personal</div>
+          <div class="personal-list" id="personalList"></div>
+        </div>
+        <div>
+          <div class="section-title">Key Metrics</div>
+          <div class="metrics-grid" id="metricsGrid"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- UPCOMING DATES -->
+  <section class="section">
+    <div class="section-title">Upcoming Dates</div>
+    <div class="card">
+      <div class="timeline" id="timeline"></div>
+    </div>
+  </section>
+
+  <!-- RECENT WINS -->
+  <section class="section">
+    <div class="section-title">Recent Wins</div>
+    <div class="card">
+      <div class="wins-list" id="winsList"></div>
+    </div>
+  </section>
+
+  <!-- QUICK LINKS -->
+  <section class="section">
+    <div class="section-title">Quick Links</div>
+    <div class="links-row" id="linksRow"></div>
+  </section>
+
+</main>
+
+<footer>Updated by Zoe 🤍</footer>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────────
+fetch('data.json')
+  .then(r => r.json())
+  .then(data => render(data))
+  .catch(() => {
+    document.body.insertAdjacentHTML('afterbegin',
+      '<div style="color:#e05;text-align:center;padding:20px">Could not load data.json</div>');
+  });
+
+// ── HELPERS ───────────────────────────────────────────────────────────────────
+function fmtDate(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+}
+function dayName(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString('en-US', { weekday: 'short' });
+}
+function daysUntil(iso) {
+  const today = new Date(); today.setHours(0,0,0,0);
+  const [y, m, d] = iso.split('-').map(Number);
+  const target = new Date(y, m - 1, d);
+  return Math.round((target - today) / 86400000);
+}
+
+// ── RENDER ────────────────────────────────────────────────────────────────────
+function render(data) {
+
+  // Header
+  document.getElementById('anchoring').textContent = data.anchoring;
+  document.getElementById('lastUpdated').textContent =
+    new Date(data.lastUpdated + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+
+  // Recovery banner
+  const r = data.recovery;
+  document.getElementById('recoveryBanner').innerHTML =
+    `Recovery — <strong>Day ${r.dayCount}</strong> post-surgery (${r.surgeryDate}) &nbsp;·&nbsp; ` +
+    `Lift limit: <strong>${r.liftLimit}</strong> &nbsp;·&nbsp; ${r.note}`;
+
+  // Today label
+  const todayIso = data.lastUpdated;
+  document.getElementById('todayDate').textContent =
+    new Date(todayIso + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+
+  // Today's Calendar (placeholder schedule)
+  const schedule = [
+    { time: '6:00 AM',  event: 'Morning check-in / coffee' },
+    { time: '8:30 AM',  event: 'BA Open Gym' },
+    { time: '10:00 AM', event: 'Admin block — email + dashboard' },
+    { time: '12:00 PM', event: 'Lunch' },
+    { time: '2:00 PM',  event: 'Content creation / IG' },
+    { time: '4:30 PM',  event: 'BA afternoon classes' },
+    { time: '7:00 PM',  event: 'Wind down' },
+  ];
+  const calGrid = document.getElementById('calendarGrid');
+  schedule.forEach(s => {
+    calGrid.insertAdjacentHTML('beforeend', `
+      <div class="cal-entry">
+        <div class="cal-time">${s.time}</div>
+        <div class="cal-event">${s.event}</div>
+      </div>`);
+  });
+
+  // Business Projects
+  const bpList = document.getElementById('businessProjects');
+  data.businessProjects.forEach(p => {
+    const slug = p.status.replace(/\s+/g, '-');
+    bpList.insertAdjacentHTML('beforeend', `
+      <div class="project-item">
+        <div class="status-dot dot-${slug}"></div>
+        <div class="project-info">
+          <div class="project-name">${p.name}</div>
+          ${p.note ? `<div class="project-note">${p.note}</div>` : ''}
+        </div>
+        <div class="status-badge badge-${slug}">${p.status}</div>
+      </div>`);
+  });
+
+  // Website Audit
+  const done = data.websiteAudit.done;
+  const open = data.websiteAudit.open;
+  const total = done.length + open.length;
+  const pct = Math.round((done.length / total) * 100);
+
+  document.getElementById('auditProgressLabel').textContent = `${done.length} / ${total} (${pct}%)`;
+  document.getElementById('auditProgressFill').style.width = pct + '%';
+
+  const auditOpen = document.getElementById('auditOpen');
+  open.forEach(item => {
+    auditOpen.insertAdjacentHTML('beforeend',
+      `<div class="audit-item audit-item-open">&nbsp;${item}</div>`);
+  });
+
+  const auditDone = document.getElementById('auditDone');
+  done.forEach(item => {
+    auditDone.insertAdjacentHTML('beforeend',
+      `<div class="audit-item audit-item-done">&nbsp;${item}</div>`);
+  });
+
+  // Personal
+  const personalMap = { todo: '□', upcoming: '📅' };
+  const pList = document.getElementById('personalList');
+  data.personalProjects.forEach(p => {
+    pList.insertAdjacentHTML('beforeend', `
+      <div class="personal-item">
+        <div class="personal-icon">${personalMap[p.status] || '○'}</div>
+        <div style="flex:1">
+          <div class="personal-name">${p.name}
+            <span class="tag-${p.status}" style="margin-left:6px">${p.status}</span>
+          </div>
+          ${p.note ? `<div class="personal-note">${p.note}</div>` : ''}
+        </div>
+      </div>`);
+  });
+
+  // Metrics
+  const m = data.metrics;
+  const metrics = [
+    { value: m.onlineSubscribers, label: 'Online Subs', sub: `Goal: ${m.targetSubscribers}` },
+    { value: `$${m.bundlePrice}`, label: 'Bundle Price', sub: `Goal: $${m.monthlyRevenueGoal}/mo` },
+    { value: `${m.googleRating}★`, label: 'Google Rating', sub: `${m.googleReviews} reviews` },
+    { value: m.instagramFollowers.toLocaleString(), label: 'IG Followers', sub: '@boulder_athletics' },
+  ];
+  const mGrid = document.getElementById('metricsGrid');
+  metrics.forEach(mt => {
+    mGrid.insertAdjacentHTML('beforeend', `
+      <div class="metric-box">
+        <div class="metric-value">${mt.value}</div>
+        <div class="metric-label">${mt.label}</div>
+        ${mt.sub ? `<div class="metric-sub">${mt.sub}</div>` : ''}
+      </div>`);
+  });
+
+  // Upcoming Dates
+  const tl = document.getElementById('timeline');
+  data.upcomingDates.forEach(d => {
+    const delta = daysUntil(d.date);
+    const soonTag = delta <= 2 ? '<span class="tl-soon">Soon</span>' : '';
+    tl.insertAdjacentHTML('beforeend', `
+      <div class="timeline-item">
+        <div class="tl-date">
+          ${fmtDate(d.date)}
+          <span class="tl-day">${dayName(d.date)}</span>
+        </div>
+        <div class="tl-event">${d.event}${soonTag}</div>
+      </div>`);
+  });
+
+  // Recent Wins
+  const wl = document.getElementById('winsList');
+  data.recentWins.forEach(w => {
+    wl.insertAdjacentHTML('beforeend', `
+      <div class="win-item">
+        <div class="win-date">${fmtDate(w.date)}</div>
+        <div class="win-text">${w.win}</div>
+      </div>`);
+  });
+
+  // Quick Links
+  const linkMeta = {
+    website:      { label: 'BA Website',    icon: '🏠' },
+    trainheroic:  { label: 'TrainHeroic',   icon: '🏋️' },
+    instagram:    { label: 'Instagram',     icon: '📸' },
+    calendar:     { label: 'Calendar',      icon: '📅' },
+    wellnessliving:{ label: 'WellnessLiving', icon: '⚡' },
+    github:       { label: 'GitHub',        icon: '⌨️' },
+  };
+  const lr = document.getElementById('linksRow');
+  Object.entries(data.quickLinks).forEach(([key, url]) => {
+    const meta = linkMeta[key] || { label: key, icon: '🔗' };
+    lr.insertAdjacentHTML('beforeend', `
+      <a href="${url}" target="_blank" rel="noopener" class="quick-link">
+        <span class="link-icon">${meta.icon}</span>${meta.label}
+      </a>`);
+  });
+}
+
+// ── COLLAPSIBLE ───────────────────────────────────────────────────────────────
+function toggleDone() {
+  const btn = document.getElementById('doneToggle');
+  const wrap = document.getElementById('auditDoneWrap');
+  const label = document.getElementById('doneToggleLabel');
+  const isOpen = btn.classList.contains('open');
+  if (isOpen) {
+    wrap.style.maxHeight = '0';
+    label.textContent = 'Show Completed';
+    btn.classList.remove('open');
+  } else {
+    wrap.style.maxHeight = wrap.scrollHeight + 'px';
+    label.textContent = 'Hide Completed';
+    btn.classList.add('open');
+  }
+}
+</script>
+</body>
+</html>

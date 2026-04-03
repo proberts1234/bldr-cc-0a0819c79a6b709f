@@ -1,0 +1,96 @@
+{
+  "lastUpdated": "2026-04-03",
+  "anchoring": "Grace. Passion. Focus. And for God's sake look up.",
+  "recovery": {
+    "surgeryDate": "2026-03-06",
+    "dayCount": 28,
+    "liftLimit": "14 lbs",
+    "note": "Week 4 of 6-8 week recovery"
+  },
+  "metrics": {
+    "onlineSubscribers": 10,
+    "targetSubscribers": 65,
+    "bundlePrice": 39,
+    "monthlyRevenueGoal": 2000,
+    "googleRating": 5.0,
+    "googleReviews": 71,
+    "instagramFollowers": 7500
+  },
+  "businessProjects": [
+    {"name": "BLDR Bundle TrainHeroic Storefront", "status": "live", "note": "Launched Mar 28"},
+    {"name": "Individual TH Pages (S/H/H)", "status": "in-progress", "note": "BLDRHOME in review, STRENGTH + HYBRID next"},
+    {"name": "BA Website Rebuild", "status": "in-progress", "note": "Major rebuild done Apr 1. Mobile tweaks + testimonials remaining"},
+    {"name": "Online Programming Link Fix", "status": "waiting", "note": "Waiting on TrainHeroic response"},
+    {"name": "Sales Funnel Implementation", "status": "planned", "note": "Playbook built, need to start executing"},
+    {"name": "BA Weekly Member Email", "status": "active", "note": "First email shipped Mar 31. Weekly: Tue voice-dump, Wed to Kelsi"},
+    {"name": "BA Golf Scramble", "status": "planned", "note": "End of summer. Reach out to courses next week"},
+    {"name": "BA Community Events Calendar", "status": "planned", "note": "Meeting done Mar 27"},
+    {"name": "Content + Revenue System", "status": "ongoing", "note": "IG 3-4 posts/week rhythm"},
+    {"name": "Spring Apparel Line", "status": "on-hold", "note": "Post-recovery. Research done"},
+    {"name": "Trash Hauling Side Hustle", "status": "planned", "note": "Setup during recovery, first jobs mid-April"}
+  ],
+  "personalProjects": [
+    {"name": "Order Vitamins", "status": "todo"},
+    {"name": "Guest Bedroom Curtains", "status": "todo", "note": "Target: 35x94 + 73x94"},
+    {"name": "Therapy Referral", "status": "todo", "note": "From primary care"},
+    {"name": "Driver License Renewal", "status": "upcoming", "note": "Apr 14, 2:45 PM, Golden DMV"},
+    {"name": "Scotland Trip", "status": "upcoming", "note": "Jun 17, UA 118 ORD→EDI"}
+  ],
+  "websiteAudit": {
+    "done": [
+      "SugarWOD references removed",
+      "First Class Free CTAs consistent", 
+      "SEO titles fixed",
+      "Blog title fixed",
+      "Schedule page loading note",
+      "Team BA placeholder removed",
+      "Pricing page WellnessLiving context",
+      "FAQ on pricing page",
+      "Google Map on contact page",
+      "Locals Only removed",
+      "Homepage SEO title + description",
+      "Membership page rebuilt",
+      "Full site rebuild Apr 1"
+    ],
+    "open": [
+      "Online programming link → TrainHeroic (waiting)",
+      "Train BLDR CTA button (waiting)",
+      "Testimonials on homepage",
+      "Simplify navigation",
+      "Email capture / newsletter",
+      "Coach bios",
+      "Mobile tweaks",
+      "Update 4.9 → 5.0 stars"
+    ]
+  },
+  "upcomingDates": [
+    {"date": "2026-04-04", "event": "Cover Saturday Classes 8:30+10 + Cam Soccer 10:30"},
+    {"date": "2026-04-05", "event": "Workout Log re-enables"},
+    {"date": "2026-04-06", "event": "🚀 New programming cycle starts"},
+    {"date": "2026-04-08", "event": "Golf at Twin Peaks 9:40 AM + Nicole meeting 2:45 PM"},
+    {"date": "2026-04-14", "event": "Driver License — Golden DMV 2:45 PM"},
+    {"date": "2026-04-21", "event": "Sleep Appointment 11:15 AM"},
+    {"date": "2026-05-01", "event": "Espresso filter change"},
+    {"date": "2026-05-11", "event": "Next programming cycle reminder"},
+    {"date": "2026-06-17", "event": "Scotland trip"},
+    {"date": "2026-06-22", "event": "Current cycle ends"}
+  ],
+  "recentWins": [
+    {"date": "2026-04-03", "win": "Claude Code + GitHub pipeline set up"},
+    {"date": "2026-04-01", "win": "Full boulderathletics.com rebuild + SEO optimized"},
+    {"date": "2026-03-31", "win": "First BLDR Weekly email shipped to Kelsi"},
+    {"date": "2026-03-30", "win": "7 website audit fixes in one admin block"},
+    {"date": "2026-03-28", "win": "BLDR Bundle TrainHeroic storefront LIVE"},
+    {"date": "2026-03-26", "win": "All 12 weeks / 3 programs posted to TrainHeroic"},
+    {"date": "2026-03-10", "win": "The BLDR Week Life Operating System built"},
+    {"date": "2026-03-01", "win": "Moab 55k ultramarathon completed"}
+  ],
+  "quickLinks": {
+    "website": "https://www.boulderathletics.com",
+    "trainheroic": "https://www.trainheroic.com",
+    "instagram": "https://www.instagram.com/boulder_athletics/",
+    "calendar": "https://calendar.google.com",
+    "wellnessliving": "https://www.wellnessliving.com",
+    "github": "https://github.com/proberts1234"
+  }
+}
